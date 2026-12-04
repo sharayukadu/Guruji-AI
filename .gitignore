@@ -1,0 +1,23 @@
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+node_modules/
+dist/
+build/
+.vite/
+.DS_Store
+Thumbs.db
+
+# Internal development reports
+PHASE1_REPORT.md
+PHASE2_REPORT.md
+PHASE3_REPORT.md
+STUDY_MATERIAL_REPORT.md

@@ -1,0 +1,2 @@
+-r requirements.txt
+openai==3.62.2
