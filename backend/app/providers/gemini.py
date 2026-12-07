@@ -80,7 +80,7 @@ class GeminiProvider(LLMProvider):
                  timeout_seconds: float = 45.0, max_retries: int = 1):
         if not api_key:
             raise ProviderError("GEMINI_API_KEY is not configured.", "config")
-        self._client = genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=int(timeout_seconds * 1000)))
+        self._client = genai.Client(api_key=api_key, http_options=types.HttpOptions(api_version="v1beta", timeout=int(timeout_seconds * 1000)))
         self.model, self._tts, self._live, self._stt = model, tts_model, live_model, transcribe_model
         self._retries = max_retries
 
