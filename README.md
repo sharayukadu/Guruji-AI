@@ -2,7 +2,7 @@
 
 **Learn. Ask. Understand.**
 
-### A Personalized Learning Platform for Students, Teachers & Parents
+### AI Learning Companion for Classes 1–12
 
 Every learner deserves the freedom to ask questions, explore ideas, and learn at their own pace.
 
