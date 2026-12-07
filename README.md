@@ -1,52 +1,110 @@
 # Guruji AI
+
 **Learn. Ask. Understand.**
 
 ### A Personalized Learning Platform for Students, Teachers & Parents
 
-Guruji AI brings academic assistance, study material management, and interactive practice together in one learning environment.
+Every learner deserves the freedom to ask questions, explore ideas, and learn at their own pace.
 
-Designed to support **students, teachers, and parents**, the platform provides role-based experiences that bring academic learning, teaching support, and educational engagement together.
+Guruji AI brings academic assistance, organized study resources, interactive practice, and personalized AI conversations together in one place — supporting students, teachers, and parents throughout the learning journey.
 
-**Study Material. Organized Learning. Contextual AI.**
+## The Vision & Purpose
 
-Our goal is to make learning more accessible, structured, and personalized while supporting everyone involved in a student's educational journey.
+Learning is more than finding answers. It's about understanding concepts, building confidence, and having the freedom to ask without hesitation.
+
+Guruji AI aims to make that journey simpler through accessible academic support, meaningful learning conversations, and organized study resources.
+
+**Because every question deserves an opportunity to become understanding.**
+
+## What Makes Guruji AI Different?
+
+**Study Material + Organized Learning + Contextual AI**
+
+Guruji AI brings three important elements together:
+
+| Focus | The Experience |
+|---|---|
+| Study Material | A personal space to organize and revisit learning resources |
+| Organized Learning | Academic content structured around a learner's context |
+| Contextual AI | Assistance that connects questions with relevant learning material |
+
+Instead of treating every question as an isolated prompt, Guruji AI aims to make learning conversations more meaningful by connecting them with the learner's academic context and available study resources.
 
 ---
 
 ## Core Features
 
-### Student, Teacher & Parent Profiles
-Dedicated account experiences with role-based access:
-- **Students:** Personalized academic profiles with education board, class, medium, and learning preferences.
-- **Teachers:** A dedicated learning workspace for academic assistance and practice activities.
-- **Parents:** A dedicated account experience to access the platform's educational features.
+### 1. Role-Based Profiles
 
-### Ask Guruji
+Separate account experiences for:
+
+- **Students:** Academic profile, board, class, medium, and learning preferences.
+- **Teachers:** Dedicated teacher profile and role-based access.
+- **Parents:** Dedicated parent profile and role-based access.
+
+### 2. Ask Guruji — AI Learning Assistant
+
+A space where learners can ask questions freely, explore concepts, and continue conversations without hesitation.
+
 - Conversational academic doubt-solving.
 - Clear, student-friendly explanations.
-- Follow-up questions and chat history.
-- Rename and delete conversations.
-- Text and voice interaction.
-- English, Hindi, and Marathi support.
+- Follow-up questions and conversation history.
+- Rename and delete previous chats.
+- Text and voice-based interaction.
+- Multilingual assistance in English, Hindi, and Marathi.
 
-### My Study Material
-- Add and manage study resources, including supported text-based PDFs.
-- Extract and store readable PDF content.
-- Organize materials by class, subject, chapter, and topic.
-- Search, filter, edit, and delete saved resources.
-- Retrieve relevant content for contextual answers.
+### 3. My Study Material — Personal Learning Library
 
-### Contextual Learning Assistance
-Uses available academic information and relevant saved study material to make responses more relevant to the user's learning context.
+A learner's study resources should be easy to find, organize, and revisit.
 
-### Practice & Quiz
+- Add study content and supported text-based PDFs.
+- Extract and store readable PDF text.
+- Organize materials by academic context.
+- Search, filter, open, edit, and delete saved resources.
+- Retrieve relevant content for contextual question answering.
+- Maintain separate personal libraries for users.
+
+### 4. Contextual AI Assistance
+
+Learning becomes more meaningful when explanations connect with what a learner is studying.
+
+Guruji AI uses available academic context, such as class, education board, subject, topic, and relevant saved study material, to support more relevant academic conversations.
+
+Local text retrieval identifies relevant content from saved resources to help provide contextual responses.
+
+### 5. Practice & Quiz
+
+Understanding a concept is only the beginning. Practice helps learners build confidence.
+
 - Subject and topic selection.
-- Difficulty levels and question quantity.
+- Difficulty levels.
+- Configurable question quantity.
 - Practice activities and quizzes.
 - Self-assessment.
 
-### Multilingual Voice Interaction
-Speech input and spoken responses in English, Hindi, and Marathi.
+### 6. Multilingual Voice Interaction
+
+Sometimes speaking a question feels easier than typing it.
+
+Guruji AI supports voice interaction with spoken responses, making academic assistance more accessible through English, Hindi, and Marathi.
+
+### 7. Chat & Learning History
+
+Learning conversations can be revisited whenever needed. Users can manage previous chats, rename them, and delete conversations when they are no longer useful.
+
+---
+
+## How Guruji AI Works
+
+Imagine a student studying a chapter at home.
+
+They save the relevant study material in My Study Material, open Ask Guruji, and ask a question about a concept they find difficult.
+
+Guruji AI can retrieve relevant text from the saved resource and use that context to help generate an explanation.
+
+The student can then ask follow-up questions, explore the topic further, and use Practice & Quiz to reinforce their understanding.
+
+**One connected learning experience — from studying and asking to understanding and practising.**
 
 ---
 
@@ -77,10 +135,10 @@ Speech input and spoken responses in English, Hindi, and Marathi.
 | Frontend | React, TypeScript, Vite |
 | Backend | Python, FastAPI |
 | Database | PostgreSQL |
-| AI Providers | Google Gemini, OpenAI |
+| AI Integration | Google Gemini, OpenAI provider support |
 | PDF Processing | pypdf |
-| Local Retrieval | Text extraction and relevance matching |
-| Communication | REST, Streaming, WebSocket |
+| Local Retrieval | Text-based retrieval and relevance matching |
+| API Communication | REST, streaming and voice communication protocols |
 | Testing | Pytest and frontend testing tools |
 
 ## Architecture Overview
@@ -113,45 +171,31 @@ Speech input and spoken responses in English, Hindi, and Marathi.
              PERSONALIZED LEARNING
 ```
 
-The modular architecture separates the frontend, backend services, database, AI integration, and study material processing.
-
----
+The modular architecture connects the user interface, backend services, database, AI integration, and study material processing into one learning platform.
 
 ## Privacy & Data Management
 
-- User authentication and role-based access.
-- Separate user accounts and personal study libraries.
-- Protected access to conversations and learning resources.
-- Persistent database storage.
-- External AI-provider usage where applicable.
+A learner's study resources and conversations should remain personal.
 
-Guruji AI currently runs as a local prototype. Additional security and infrastructure reviews are required before production deployment.
+Guruji AI is designed with user authentication, role-based access, separate personal libraries, and persistent database storage.
+
+The application also uses external AI providers for supported AI interactions, with API credentials maintained through environment configuration.
 
 ---
 
-## Project Status
+## Future Enhancements
 
-Guruji AI is a functional local prototype featuring:
+## Future Enhancements
 
-- Role-based account workflows.
-- AI provider integration.
-- Chat and conversation management.
-- Persistent Study Material library.
-- Text-based PDF extraction and local retrieval.
-- Practice and Quiz workflows.
-- Multilingual voice interaction.
-
-## Future Scope
-
-- **Document OCR:** Support for scanned PDFs and image-based study materials.
-- **Advanced Retrieval:** Improved semantic search and source-grounded responses.
-- **Learning Insights:** Student progress tracking and personalized practice.
+- **Document OCR:** Support for scanned PDFs, images, and handwritten study content.
+- **Advanced Retrieval:** Improved semantic search and more context-aware academic responses.
+- **Learning Insights:** Student progress tracking, personalized revision recommendations, and adaptive practice.
 
 ---
 
 ## Getting Started
 
-Guruji AI is currently intended for local development and testing.
+Guruji AI is intended to run locally for development, testing, and demonstration.
 
 ### Prerequisites
 
@@ -167,14 +211,14 @@ git clone https://github.com/sharayukadu/Guruji-AI.git
 cd Guruji-AI
 ```
 
-### Backend Setup
+### Backend
 
 ```bash
 cd backend
 python -m venv .venv
 ```
 
-Activate the virtual environment on Windows PowerShell:
+Activate the environment on Windows PowerShell:
 
 ```powershell
 .venv\Scripts\Activate.ps1
@@ -188,15 +232,15 @@ pip install -r requirements.txt
 
 Configure the database and environment variables, then apply migrations as described in `backend/README.md`.
 
-Start the backend:
+Start the API:
 
 ```bash
 uvicorn app.main:app --reload
 ```
 
-API documentation: http://127.0.0.1:8000/docs
+API documentation: `http://127.0.0.1:8000/docs`
 
-### Frontend Setup
+### Frontend
 
 Open a separate terminal:
 
@@ -206,25 +250,15 @@ npm install
 npm run dev
 ```
 
-Open the local URL provided by Vite, typically http://localhost:5173.
+Open the local URL provided by Vite, typically `http://localhost:5173`.
 
-For detailed setup instructions, refer to:
+### Documentation
 
 - [Backend Documentation](backend/README.md)
 - [Frontend Documentation](frontend/README.md)
 
-**Note:** Keep API keys, database passwords, and `.env` files private. A configured AI provider API key is required for live AI-generated responses.
+**Configuration:** Keep API keys, database passwords, and `.env` files private. An AI provider API key may be required for live AI-generated responses.
 
 ---
 
-## Project Information
-
-- **Project:** Guruji AI
-- **Category:** Artificial Intelligence | Education Technology
-- **Target Audience:** Students (Classes 1–12), Teachers, and Parents
-- **Development:** Local Prototype
-- **Developed by:** Sharayu Kadu
-
----
-
-*Guruji AI — Learn. Ask. Understand.*
+**Guruji AI — Learn. Ask. Understand.**
