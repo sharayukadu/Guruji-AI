@@ -185,8 +185,6 @@ The application also uses external AI providers for supported AI interactions, w
 
 ## Future Enhancements
 
-## Future Enhancements
-
 - **Document OCR:** Support for scanned PDFs, images, and handwritten study content.
 - **Advanced Retrieval:** Improved semantic search and more context-aware academic responses.
 - **Learning Insights:** Student progress tracking, personalized revision recommendations, and adaptive practice.
