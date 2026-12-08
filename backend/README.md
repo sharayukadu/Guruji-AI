@@ -1,150 +1,194 @@
 # Guruji AI — Backend
 
-FastAPI + PostgreSQL + Gemini. *Learn. Ask. Understand.*
+*Learn. Ask. Understand.*
 
-Supports three roles: Student, Teacher and Parent.
+**Study Material. Organized Learning. Contextual AI.**
 
-## Quick Start (Windows / VS Code PowerShell)
+## Overview
 
-**Prerequisites:** Python 3.12+, PostgreSQL 16+ (or Docker Desktop), and a Gemini API key from https://aistudio.google.com/apikey.
+Guruji AI backend powers authentication, role-based user profiles, AI conversations, Study Material processing, practice and quizzes, and multilingual voice interactions.
 
-Open the project in VS Code and navigate to the backend directory:
+Built with FastAPI and PostgreSQL, it provides REST APIs, streaming responses, and real-time voice communication.
 
-```powershell
+## Tech Stack
+
+| Technology                 | Purpose                              |
+| -------------------------- | ------------------------------------ |
+| Python + FastAPI           | Backend application and APIs         |
+| Pydantic                   | Data validation and settings         |
+| SQLAlchemy Async + asyncpg | Asynchronous database operations     |
+| PostgreSQL                 | Relational database                  |
+| Alembic                    | Database migrations                  |
+| JWT + Argon2               | Authentication and password security |
+| Google Gemini              | AI conversations and voice           |
+| OpenAI                     | Optional AI provider                 |
+| pypdf                      | PDF text extraction                  |
+| Pytest + HTTPX             | Backend testing                      |
+
+## Core Modules
+
+| Module         | Responsibility                                            |
+| -------------- | --------------------------------------------------------- |
+| Authentication | Signup, login, logout, and token management               |
+| Users          | Role-based profiles and account settings                  |
+| Chats          | AI conversations, history, and streaming                  |
+| Activities     | Practice questions and quizzes                            |
+| Study Material | Material management, extraction, and contextual retrieval |
+| Voice          | Text-to-speech, transcription, and live voice sessions    |
+
+## Project Structure
+
+```text
+backend/
+├── alembic/
+│   └── versions/
+├── app/
+│   ├── api/
+│   │   └── v1/
+│   ├── core/
+│   ├── db/
+│   ├── grade/
+│   ├── models/
+│   ├── prompts/
+│   ├── providers/
+│   ├── rag/
+│   ├── safety/
+│   ├── schemas/
+│   ├── services/
+│   ├── catalog.py
+│   └── main.py
+├── docs/
+│   ├── API.md
+│   ├── STUDY_MATERIAL.md
+│   └── VOICE_LISTENING_CHECKLIST.md
+├── scripts/
+│   └── smoke_test_ai.py
+├── tests/
+├── .env.example
+├── alembic.ini
+├── docker-compose.yml
+├── requirements.txt
+├── requirements-dev.txt
+└── requirements-openai.txt
+```
+
+## Study Material Processing
+
+The Study Material module supports pasted text and text-based PDFs.
+
+Processing pipeline:
+
+1. Extract PDF text locally using pypdf.
+2. Clean and split content into sentence-aware chunks.
+3. Generate local deterministic feature-hashing representations.
+4. Retrieve relevant passages using keyword overlap and cosine similarity.
+5. Provide retrieved context to the AI for material-based answers.
+
+The retrieval system uses local feature hashing and does not require an external embedding service. It is lexical and feature-based, not a neural semantic embedding model. Scanned PDFs without a text layer are not supported by the current extraction pipeline.
+
+## AI Provider Configuration
+
+- **Gemini:** Default provider for AI conversations and voice.
+- **OpenAI:** Optional provider, requiring its separate dependency and API key.
+
+Provider selection and model settings are configured through environment variables.
+
+## Setup & Installation
+
+**Prerequisites:** Python 3.12 recommended, PostgreSQL, and Git.
+
+Create and activate a virtual environment:
+
+```bash
 cd backend
+py -3.12 -m venv .venv
 ```
 
-### 1. Database
-
-**Option A — Docker (easiest)**
-
 ```powershell
-docker compose up -d db
+.\.venv\Scripts\Activate.ps1
 ```
 
-PostgreSQL runs on `localhost:5432` with the default Docker credentials:
+Install dependencies:
 
-- Database: `guruji`
-- Username: `guruji`
-- Password: `guruji`
-
-**Option B — Local PostgreSQL**
-
-Create a database named `guruji` and configure its connection string in `.env`.
-
-### 2. Python environment
-
-```powershell
-python -m venv .venv
-.venv\Scripts\Activate.ps1
+```bash
 pip install -r requirements-dev.txt
 ```
 
-### 3. Environment configuration
+For the optional OpenAI provider:
+
+```bash
+pip install -r requirements-openai.txt
+```
+
+Create your environment file:
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-Edit `.env` and configure your `GEMINI_API_KEY` and a strong `JWT_SECRET`. Keep `.env` private; never commit it to GitHub.
+Configure your PostgreSQL connection, test database, JWT secret, and Gemini API key in `.env`.
 
-### 4. Database migrations and API
+Ensure PostgreSQL is running and the configured database exists. Then run migrations:
 
-```powershell
+```bash
 alembic upgrade head
-uvicorn app.main:app --reload --port 8000
 ```
 
-Open:
+Start the development server:
 
-- API documentation: http://localhost:8000/docs
-- Health check: http://localhost:8000/health
-
-**Run everything using Docker:**
-
-```powershell
-docker compose up --build
+```bash
+uvicorn app.main:app --reload
 ```
 
-This uses the backend Docker Compose configuration and reads the environment settings from `.env`.
+Backend: `http://localhost:8000`
 
-## Tests
+- Health check: `http://localhost:8000/health`
+- Interactive API documentation: `http://localhost:8000/docs`
+- OpenAPI schema: `http://localhost:8000/openapi.json`
 
-Tests require a real PostgreSQL test database but do not require live AI API keys.
+## Environment Configuration
 
-Create an empty test database:
+Important variables from `.env.example`:
 
-```powershell
-psql -U postgres -c "CREATE DATABASE guruji_test"
+| Variable                  | Purpose                              |
+| ------------------------- | ------------------------------------ |
+| `DATABASE_URL`            | PostgreSQL connection                |
+| `TEST_DATABASE_URL`       | PostgreSQL test database             |
+| `JWT_SECRET`              | Authentication token signing         |
+| `CORS_ORIGINS`            | Allowed frontend origins             |
+| `COOKIE_SECURE`           | Secure authentication cookie setting |
+| `LLM_PROVIDER`            | Select Gemini or OpenAI              |
+| `GEMINI_API_KEY`          | Gemini API key                       |
+| `GEMINI_MODEL`            | Gemini text model                    |
+| `GEMINI_TTS_MODEL`        | Text-to-speech model                 |
+| `GEMINI_LIVE_MODEL`       | Live voice model                     |
+| `GEMINI_TRANSCRIBE_MODEL` | Transcription model                  |
+| `OPENAI_API_KEY`          | Optional OpenAI API key              |
+
+Keep `.env` private. Never commit API keys or secrets.
+
+## Testing
+
+Configure `TEST_DATABASE_URL` with a separate PostgreSQL test database before running:
+
+```bash
+pytest
 ```
 
-Set the test database connection string:
+The test suite uses mocked AI responses and does not require live AI API calls.
 
-```powershell
-$env:TEST_DATABASE_URL="postgresql+asyncpg://guruji:guruji@localhost:5432/guruji_test"
-```
+## Live AI Verification
 
-Run the test suite:
+Run the AI integration smoke test:
 
-```powershell
-pytest -q
-```
-
-Tests use real Alembic migrations and mock AI providers. They do not use the API keys from your `.env`.
-
-**Important:** The test database is wiped during test execution. Never use your actual application database for testing.
-
-## Live AI Check
-
-This check requires a working Gemini API key and internet access.
-
-```powershell
+```bash
 python -m scripts.smoke_test_ai
 ```
 
-It checks text generation, streaming, Quiz JSON in English/Hindi/Marathi, voice functionality, transcription and a Live voice round trip. Generated WAV files are saved in `smoke_output/` for listening.
+It checks text generation, streaming, quiz generation, voice output, transcription, and live voice functionality. Valid provider credentials are required.
 
-After testing, complete `docs/VOICE_LISTENING_CHECKLIST.md`.
+Generated voice samples are saved in `smoke_output/`.
 
-Live Gemini functionality must be verified separately with your own API key.
+## Related Project Files
 
-## Project Structure
-
-- `app/api/v1/` — API routes
-- `app/services/` — Business logic
-- `app/providers/` — Gemini and optional OpenAI integrations
-- `app/models/` — Database models
-- `app/schemas/` — Request and response schemas
-- `app/prompts/` and `app/grade/` — Role- and class-aware prompts
-- `app/safety/` — Safety checks
-- `alembic/` — Database migrations
-- `tests/` — Backend tests
-- `docs/` — API documentation and voice testing checklist
-
-## AI Provider Configuration
-
-Gemini is the default AI provider.
-
-OpenAI is optional and is not installed or used by default. To enable it later, with approval:
-
-```powershell
-pip install -r requirements-openai.txt
-```
-
-Then configure `LLM_PROVIDER=openai` and `OPENAI_API_KEY` in `.env`.
-
-OpenAI integration currently supports text only; voice functionality uses Gemini.
-
-Model names are configurable through the `GEMINI_*_MODEL` environment variables. If a model becomes unavailable, update the configuration to a supported model.
-
-## Security and Privacy Notes
-
-Before using Guruji AI with real students:
-
-- Use a billing-enabled Gemini API key and review applicable usage limits.
-- Have the privacy and consent flow legally reviewed, especially for children's data.
-- Use a strong, private `JWT_SECRET`.
-- Enable `COOKIE_SECURE=true` and HTTPS when running in a secure production environment.
-- Never commit `.env` files, API keys or database credentials to GitHub.
-
-Guruji AI is currently intended as a local prototype, not a production deployment.
+- [Frontend README](../frontend/README.md)
